@@ -1,0 +1,9 @@
+# Ticket Triage Pipeline Configuration
+# Override any value via CLI flags or .env (LLM_MODEL, LLM_PROVIDER).
+
+model: gpt-4.1               # Override with --model flag or LLM_MODEL env var
+provider: openai             # Only 'openai' supported; add new provider in client/
+confidence_threshold: 0.65   # Tickets below this confidence go to human_review
+output_dir: outputs          # All artifact files written here
+single_call_mode: false      # true = classify + draft_reply in one LLM call (saves tokens)
+max_retries: 1               # Extra attempts on parse failure before routing to human_review
